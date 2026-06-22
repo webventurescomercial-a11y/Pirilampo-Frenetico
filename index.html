@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pirilampo Frenético — Instalações elétricas, videovigilância, alarmes, deteção de incêndios e telecomunicações. Especialistas certificados na região de Setúbal." />
+  <meta name="keywords" content="instalações elétricas, videovigilância, alarmes, deteção incêndios, telecomunicações, Setúbal, Vale da Amoreira" />
+  <meta property="og:title" content="Pirilampo Frenético | Energia Segura e Proteção Inteligente" />
+  <meta property="og:description" content="Instalações elétricas, videovigilância, alarmes, deteção de incêndios e telecomunicações em Setúbal." />
+  <meta property="og:type" content="website" />
+  <!-- Favicon e ícone do separador (Edge, Chrome, Firefox) -->
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="apple-touch-icon" href="assets/logo.svg" />
+  <!-- Cor do browser em Android e iOS -->
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Pirilampo Frenético | Energia Segura e Proteção Inteligente</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'bounce-slow': 'bounce 2s infinite',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    * { -webkit-font-smoothing: antialiased; }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #f59e0b; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #fbbf24; }
+
+    .grid-overlay {
+      background-image:
+        linear-gradient(rgba(245,158,11,0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245,158,11,0.08) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+
+    .grid-overlay-dark {
+      background-image:
+        linear-gradient(rgba(0,0,0,0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.12) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+
+    .nav-link::after {
+      content: '';
+      display: block;
+      height: 1px;
+      background: #f59e0b;
+      width: 0;
+      transition: width 0.2s;
+      margin-top: 2px;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .card-hover:hover { transform: translateY(-6px); }
+
+    .card-top-line { opacity: 0; transition: opacity 0.3s; }
+    .card-hover:hover .card-top-line { opacity: 1; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in-up { animation: fadeInUp 0.7s ease both; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.35s; }
+    .delay-4 { animation-delay: 0.5s; }
+
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateY(0); opacity: 0.6; }
+      50% { transform: translateY(6px); opacity: 1; }
+    }
+    .scroll-dot { animation: scrollBounce 1.8s ease-in-out infinite; }
+
+    /* ── Responsividade Mobile ── */
+    @media (max-width: 640px) {
+      /* Evita overflow horizontal em qualquer elemento */
+      body { overflow-x: hidden; }
+
+      /* Hero: logo um pouco menor em ecrãs muito pequenos */
+      .hero-logo { width: 10rem; height: 10rem; }
+
+      /* Cards de serviço: altura da imagem reduzida em mobile */
+      .service-img { height: 9rem; }
+
+      /* Secção Sobre: padding reduzido */
+      #sobre .grid { gap: 2rem; }
+
+      /* CTA Final: título menor */
+      #cta-final h2 { font-size: 1.75rem; }
+    }
+
+    /* Toque mais generoso nos links (acessibilidade mobile) */
+    @media (max-width: 768px) {
+      a, button { min-height: 44px; }
+      .nav-link { min-height: unset; }
+    }
+
+    /* Mapa com filtro dark-mode adaptado */
+    iframe[title*="Localização"] {
+      display: block;
+      width: 100%;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-950 min-h-screen font-sans">
+
+<!-- ══════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════ -->
+<nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 lg:h-20">
+
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2 group">
+        <img
+          src="assets/logo.svg"
+          alt="Pirilampo Frenético logo"
+          class="w-11 h-11 flex-shrink-0 drop-shadow-[0_0_8px_rgba(245,158,11,0.5)] group-hover:drop-shadow-[0_0_14px_rgba(245,158,11,0.75)] transition-all duration-300"
+        />
+        <div class="leading-none">
+          <span class="block text-white font-extrabold text-base tracking-tight">Pirilampo</span>
+          <span class="block text-amber-400 font-bold text-xs tracking-widest uppercase">Frenético</span>
+        </div>
+      </a>
+
+      <!-- Desktop links -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#servicos" class="nav-link text-slate-400 hover:text-amber-400 text-sm font-medium tracking-wide transition-colors duration-200">Serviços</a>
+        <a href="#sobre" class="nav-link text-slate-400 hover:text-amber-400 text-sm font-medium tracking-wide transition-colors duration-200">Sobre Nós</a>
+        <a href="#contactos" class="nav-link text-slate-400 hover:text-amber-400 text-sm font-medium tracking-wide transition-colors duration-200">Contactos</a>
+      </div>
+
+      <!-- Desktop CTA -->
+      <a href="#contactos" class="hidden md:inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold text-sm px-5 py-2.5 rounded-lg transition-all duration-200 hover:shadow-lg hover:shadow-amber-500/25 hover:-translate-y-px">
+        Pedir Orçamento
+        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+      </a>
+
+      <!-- Mobile toggle -->
+      <button id="menu-btn" class="md:hidden text-slate-300 hover:text-white p-2 rounded-lg hover:bg-slate-800/50 transition-colors" aria-label="Menu">
+        <i data-lucide="menu" id="icon-menu" class="w-6 h-6"></i>
+        <i data-lucide="x" id="icon-close" class="w-6 h-6 hidden"></i>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="md:hidden hidden overflow-hidden bg-slate-900/98 backdrop-blur-md border-t border-slate-700/40 py-4 space-y-1">
+      <a href="#servicos" class="mobile-link block px-4 py-3 text-slate-300 hover:text-amber-400 hover:bg-slate-800/50 font-medium text-sm rounded-lg mx-2 transition-colors">Serviços</a>
+      <a href="#sobre" class="mobile-link block px-4 py-3 text-slate-300 hover:text-amber-400 hover:bg-slate-800/50 font-medium text-sm rounded-lg mx-2 transition-colors">Sobre Nós</a>
+      <a href="#contactos" class="mobile-link block px-4 py-3 text-slate-300 hover:text-amber-400 hover:bg-slate-800/50 font-medium text-sm rounded-lg mx-2 transition-colors">Contactos</a>
+      <div class="px-4 pt-2">
+        <a href="#contactos" class="mobile-link block text-center bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold text-sm px-5 py-3 rounded-lg transition-all">
+          Pedir Orçamento
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden bg-slate-950">
+
+  <!-- Fundo -->
+  <div class="absolute inset-0">
+    <img
+      src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=1920&q=70&auto=format&fit=crop"
+      alt=""
+      aria-hidden="true"
+      class="w-full h-full object-cover opacity-10"
+    />
+    <div class="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-950/95 to-slate-900"></div>
+  </div>
+
+  <!-- Brilhos atmosféricos -->
+  <div class="absolute top-1/3 -left-32 w-[500px] h-[500px] bg-amber-500/8 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="absolute bottom-1/4 -right-32 w-[400px] h-[400px] bg-blue-600/8 rounded-full blur-3xl pointer-events-none"></div>
+
+  <!-- Grelha decorativa -->
+  <div class="absolute inset-0 grid-overlay pointer-events-none"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16">
+    <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center min-h-[calc(100vh-6rem)]">
+
+      <!-- Coluna de texto -->
+      <div class="flex flex-col justify-center text-center lg:text-left order-2 lg:order-1">
+
+        <!-- Badge -->
+        <div class="fade-in-up inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/25 text-amber-400 text-xs font-semibold px-4 py-2 rounded-full mb-7 tracking-widest uppercase self-center lg:self-start">
+          <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+          Certificados · Setúbal e Região
+        </div>
+
+        <!-- Título -->
+        <h1 class="fade-in-up delay-1 text-4xl sm:text-5xl lg:text-[3.5rem] xl:text-[4rem] font-extrabold text-white leading-[1.08] mb-5">
+          Energia Segura e
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500">
+            Proteção Inteligente
+          </span>
+          para o seu Espaço
+        </h1>
+
+        <!-- Subtítulo -->
+        <p class="fade-in-up delay-2 text-slate-400 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+          Especialistas em instalações elétricas, videovigilância, alarmes, deteção de incêndios e telecomunicações. Soluções certificadas para habitação e empresas em toda a região de Setúbal.
+        </p>
+
+        <!-- CTAs -->
+        <div class="fade-in-up delay-3 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 mb-10">
+          <a href="#contactos" class="inline-flex items-center gap-2.5 bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold text-base px-7 py-4 rounded-xl transition-all duration-200 hover:shadow-2xl hover:shadow-amber-500/30 hover:-translate-y-0.5 w-full sm:w-auto justify-center">
+            Pedir Orçamento Gratuito
+            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+          </a>
+          <a href="https://wa.me/351961915906" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 bg-green-600 hover:bg-green-500 text-white font-bold text-base px-7 py-4 rounded-xl transition-all duration-200 hover:shadow-2xl hover:shadow-green-600/30 hover:-translate-y-0.5 w-full sm:w-auto justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zm-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884z"/></svg>
+            WhatsApp
+          </a>
+        </div>
+
+        <!-- Trust badges -->
+        <div class="fade-in-up delay-4 flex flex-wrap items-center justify-center lg:justify-start gap-5 text-slate-500 text-sm">
+          <div class="flex items-center gap-2">
+            <i data-lucide="award" class="w-4 h-4 text-amber-500/70"></i>
+            <span>Certificados ITED</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i data-lucide="clock" class="w-4 h-4 text-amber-500/70"></i>
+            <span>Resposta Rápida</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4 text-amber-500/70"></i>
+            <span>Trabalho Garantido</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coluna do logo -->
+      <div class="fade-in-up flex items-center justify-center order-1 lg:order-2 pt-10 lg:pt-0">
+        <div class="relative flex items-center justify-center">
+          <!-- Halo exterior animado -->
+          <div class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-amber-500/5 animate-pulse"></div>
+          <div class="absolute w-56 h-56 sm:w-72 sm:h-72 rounded-full border border-amber-500/10"></div>
+          <div class="absolute w-40 h-40 sm:w-52 sm:h-52 rounded-full border border-amber-500/15"></div>
+          <!-- Brilho de fundo -->
+          <div class="absolute w-48 h-48 sm:w-64 sm:h-64 rounded-full bg-amber-500/10 blur-3xl"></div>
+          <!-- Logo SVG grande -->
+          <img
+            src="assets/logo.svg"
+            alt="Pirilampo Frenético"
+            class="relative w-48 h-48 sm:w-64 sm:h-64 lg:w-72 lg:h-72 drop-shadow-[0_0_40px_rgba(245,158,11,0.45)]"
+          />
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Seta de scroll -->
+  <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 hidden lg:flex">
+    <div class="w-px h-10 bg-gradient-to-b from-transparent to-amber-400/50"></div>
+    <div class="scroll-dot w-1.5 h-1.5 rounded-full bg-amber-400/70"></div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     SERVIÇOS
+══════════════════════════════════════════ -->
+<section id="servicos" class="py-24 bg-slate-950 relative">
+  <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-slate-700/50 to-transparent"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Cabeçalho -->
+    <div class="text-center mb-16">
+      <span class="text-amber-400 font-semibold text-xs tracking-widest uppercase">O Que Fazemos</span>
+      <h2 class="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight">
+        Soluções Integradas para
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500"> Cada Necessidade</span>
+      </h2>
+      <p class="mt-4 text-slate-400 text-lg max-w-2xl mx-auto leading-relaxed">
+        Cobrimos todas as áreas técnicas do seu projeto, do início ao fim, com equipas especializadas e materiais certificados.
+      </p>
+    </div>
+
+    <!-- Grid de cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <!-- Card 1: Elétrica -->
+      <div class="card-hover group relative bg-slate-900 border border-amber-500/20 rounded-2xl overflow-hidden hover:shadow-2xl hover:shadow-amber-500/10 flex flex-col">
+        <!-- Imagem -->
+        <div class="relative h-44 overflow-hidden flex-shrink-0">
+          <img
+            src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=350&fit=crop&auto=format&q=75"
+            alt="Quadro elétrico industrial"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/30 to-transparent"></div>
+          <div class="absolute inset-0 bg-amber-500/10 mix-blend-overlay"></div>
+          <!-- Ícone flutuante -->
+          <div class="absolute bottom-3 left-4 w-10 h-10 bg-slate-900/80 border border-amber-500/40 rounded-xl flex items-center justify-center backdrop-blur-sm">
+            <i data-lucide="zap" class="w-5 h-5 text-amber-400"></i>
+          </div>
+        </div>
+        <!-- Conteúdo -->
+        <div class="p-5 flex flex-col flex-1">
+          <div class="card-top-line absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-amber-500 via-amber-400 to-transparent"></div>
+          <h3 class="text-white font-bold text-lg mb-2.5">Instalações Elétricas</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-4 flex-1">
+            Projetos e instalações elétricas residenciais, comerciais e industriais. Quadros elétricos, redes internas e certificações de conformidade com total segurança.
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full border bg-amber-500/10 text-amber-400 border-amber-500/20">
+              <i data-lucide="check-circle" class="w-3 h-3"></i> Habitação e Comércio
+            </span>
+            <span class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full border bg-amber-500/10 text-amber-400 border-amber-500/20">
+              <i data-lucide="check-circle" class="w-3 h-3"></i> Quadros Elétricos
+            </span>
+            <span class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full border bg-amber-500/10 text-amber-400 border-amber-500/20">
+              <i data-lucide="check-circle" class="w-3 h-3"></i> Certificação Legal
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Videovigilância -->
+      <div class="card-hover group relative bg-slate-900 border border-blue-500/20 rounded-2xl overflow-hidden hover:shadow-2xl hover:shadow-blue-500/10 flex flex-col">
+        <!-- Imagem -->
+        <div class="relative h-44 overflow-hidden flex-shrink-0">
+          <img
+            src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=600&h=350&fit=crop&auto=format&q=75"
+            alt="Câmara de videovigilância"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/30 to-transparent"></div>
+          <div class="absolute inset-0 bg-blue-500/10 mix-blend-overlay"></div>
+          <!-- Ícone flutuante -->
+          <div class="absolute bottom-3 left-4 w-10 h-10 bg-slate-900/80 border border-blue-500/40 rounded-xl flex items-center justify-center backdrop-blur-sm">
+            <i data-lucide="camera" class="w-5 h-5 text-blue-400"></i>
+          </div>
+        </div>
+        <!-- Conteúdo -->
+        <div class="p-5 flex flex-col flex-1">
+          <div class="card-top-line absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-500 via-blue-400 to-transparent"></div>
+          <h3 class="text-white font-bold text-lg mb-2.5">Videovigilância e Alarmes</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-4 flex-1">
+            Sistemas de CCTV e alarmes para proteção 24 horas por dia. Câmeras IP de alta definição, gravadores digitais e painéis de intrusão monitorados.
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full border bg-blue-500/10 text-blue-400 border-blue-500/20">
+              <i data-lucide="check-circle" class="w-3 h-3"></i> Câmeras IP HD/4K
+            </span>
+            <span class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full border bg-blue-500/10 text-blue-400 border-blue-500/20">
+              <i data-lucide="check-circle" class="w-3 h-3"></i> Alarmes de Intrusão
+            </span>
+            <span class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full border bg-blue-500/10 text-blue-400 border-blue-500/20">
+              <i data-lucide="check-circle" class="w-3 h-3"></i> Monitorização Remota
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Incêndios -->
+      <div class="card-hover group relative bg-slate-900 border border-orange-500/20 rounded-2xl overflow-hidden hover:shadow-2xl hover:shadow-orange-500/10 flex flex-col">
+        <!-- Imagem -->
+        <div class="relative h-44 overflow-hidden flex-shrink-0">
+          <img
+            src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=600&h=350&fit=crop&auto=format&q=75"
+            alt="Detetor de fumo no teto"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/30 to-transparent"></div>
+          <div class="absolute inset-0 bg-orange-500/10 mix-blend-overlay"></div>
+          <!-- Ícone flutuante -->
+          <div class="absolute bottom-3 left-4 w-10 h-10 bg-slate-900/80 border border-orange-500/40 rounded-xl flex items-center justify-center backdrop-blur-sm">
+            <i data-lucide="flame" class="w-5 h-5 text-orange-400"></i>
+          </div>
+        </div>
+        <!-- Conteúdo -->
+        <div class="p-5 flex flex-col flex-1">
+          <div class="card-top-line absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-orange-500 via-orange-400 to-transparent"></div>
+          <h3 class="text-white font-bold text-lg mb-2.5">Deteção de Incêndios</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-4 flex-1">
+            Sistemas certificados de prevenção e deteção de incêndios. Centrais de alarme, detetores de fumo e temperatura, conformes à norma EN 54.
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full border bg-orange-500/10 text-orange-400 border-orange-500/20">
+              <i data-lucide="check-circle" class="w-3 h-3"></i> Centrais de Alarme
+            </span>
+            <span class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full border bg-orange-500/10 text-orange-400 border-orange-500/20">
+              <i data-lucide="check-circle" class="w-3 h-3"></i> Detetores Certificados
+            </span>
+            <span class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full border bg-orange-500/10 text-orange-400 border-orange-500/20">
+              <i data-lucide="check-circle" class="w-3 h-3"></i> Manutenção Periódica
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Telecomunicações -->
+      <div class="card-hover group relative bg-slate-900 border border-indigo-500/20 rounded-2xl overflow-hidden hover:shadow-2xl hover:shadow-indigo-500/10 flex flex-col">
+        <!-- Imagem -->
+        <div class="relative h-44 overflow-hidden flex-shrink-0">
+          <img
+            src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&h=350&fit=crop&auto=format&q=75"
+            alt="Antena e infraestrutura de telecomunicações"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/30 to-transparent"></div>
+          <div class="absolute inset-0 bg-indigo-500/10 mix-blend-overlay"></div>
+          <!-- Ícone flutuante -->
+          <div class="absolute bottom-3 left-4 w-10 h-10 bg-slate-900/80 border border-indigo-500/40 rounded-xl flex items-center justify-center backdrop-blur-sm">
+            <i data-lucide="wifi" class="w-5 h-5 text-indigo-400"></i>
+          </div>
+        </div>
+        <!-- Conteúdo -->
+        <div class="p-5 flex flex-col flex-1">
+          <div class="card-top-line absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-indigo-500 via-indigo-400 to-transparent"></div>
+          <h3 class="text-white font-bold text-lg mb-2.5">Telecomunicações</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-4 flex-1">
+            Infraestrutura de rede estruturada, cablagem ITED/ITUR, fibra ótica e sistemas de comunicação para empresas, habitações e condomínios.
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full border bg-indigo-500/10 text-indigo-400 border-indigo-500/20">
+              <i data-lucide="check-circle" class="w-3 h-3"></i> Redes Estruturadas
+            </span>
+            <span class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full border bg-indigo-500/10 text-indigo-400 border-indigo-500/20">
+              <i data-lucide="check-circle" class="w-3 h-3"></i> Fibra Ótica
+            </span>
+            <span class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full border bg-indigo-500/10 text-indigo-400 border-indigo-500/20">
+              <i data-lucide="check-circle" class="w-3 h-3"></i> ITED/ITUR Certificado
+            </span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     SOBRE NÓS
+══════════════════════════════════════════ -->
+<section id="sobre" class="py-24 bg-slate-900 relative overflow-hidden">
+  <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-600/5 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-slate-700/50 to-transparent"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+      <!-- Texto -->
+      <div>
+        <span class="text-amber-400 font-semibold text-xs tracking-widest uppercase">Sobre Nós</span>
+        <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+          Profissionalismo e Proximidade
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500"> ao seu Lado</span>
+        </h2>
+
+        <div class="mt-6 space-y-4 text-slate-400 leading-relaxed text-base">
+          <p>
+            A <strong class="text-white font-semibold">Pirilampo Frenético</strong> é uma empresa sediada em Vale da Amoreira, Setúbal, especializada em soluções técnicas integradas para habitação, comércio e indústria.
+          </p>
+          <p>
+            Sob a liderança de <strong class="text-white font-semibold">José Borja</strong>, a nossa equipa alia rigor técnico a um atendimento verdadeiramente personalizado, acompanhando cada cliente desde o projeto inicial até à instalação final e ao acompanhamento pós-obra.
+          </p>
+          <p>
+            Acreditamos que a confiança se constrói com trabalho honesto, soluções duradouras e um serviço que vai além das expectativas — seja numa residência, num escritório ou numa unidade industrial.
+          </p>
+        </div>
+
+        <!-- Lista de valores -->
+        <ul class="mt-6 space-y-2.5">
+          <li class="flex items-start gap-3 text-slate-400 text-sm">
+            <i data-lucide="check-circle" class="w-4 h-4 text-amber-500 flex-shrink-0 mt-0.5"></i>
+            Técnicos certificados e com formação contínua
+          </li>
+          <li class="flex items-start gap-3 text-slate-400 text-sm">
+            <i data-lucide="check-circle" class="w-4 h-4 text-amber-500 flex-shrink-0 mt-0.5"></i>
+            Materiais de qualidade e conformes com a norma
+          </li>
+          <li class="flex items-start gap-3 text-slate-400 text-sm">
+            <i data-lucide="check-circle" class="w-4 h-4 text-amber-500 flex-shrink-0 mt-0.5"></i>
+            Orçamentos claros e sem surpresas
+          </li>
+          <li class="flex items-start gap-3 text-slate-400 text-sm">
+            <i data-lucide="check-circle" class="w-4 h-4 text-amber-500 flex-shrink-0 mt-0.5"></i>
+            Presença local com conhecimento da região de Setúbal
+          </li>
+        </ul>
+
+        <a href="#contactos" class="inline-flex items-center gap-2 mt-8 bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold px-6 py-3.5 rounded-xl transition-all duration-200 hover:shadow-xl hover:shadow-amber-500/25 hover:-translate-y-px">
+          Fale Connosco
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-2 gap-4">
+
+        <div class="bg-slate-800/50 border border-slate-700/40 rounded-2xl p-6 text-center hover:border-amber-500/20 transition-colors duration-200 group">
+          <div class="inline-flex items-center justify-center w-10 h-10 bg-amber-500/10 rounded-xl mb-3 group-hover:bg-amber-500/15 transition-colors">
+            <i data-lucide="award" class="w-5 h-5 text-amber-400"></i>
+          </div>
+          <div class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500 mb-1">+10</div>
+          <div class="text-slate-400 text-xs font-medium leading-snug">Anos de Experiência</div>
+        </div>
+
+        <div class="bg-slate-800/50 border border-slate-700/40 rounded-2xl p-6 text-center hover:border-amber-500/20 transition-colors duration-200 group">
+          <div class="inline-flex items-center justify-center w-10 h-10 bg-amber-500/10 rounded-xl mb-3 group-hover:bg-amber-500/15 transition-colors">
+            <i data-lucide="check-circle" class="w-5 h-5 text-amber-400"></i>
+          </div>
+          <div class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500 mb-1">+500</div>
+          <div class="text-slate-400 text-xs font-medium leading-snug">Projetos Concluídos</div>
+        </div>
+
+        <div class="bg-slate-800/50 border border-slate-700/40 rounded-2xl p-6 text-center hover:border-amber-500/20 transition-colors duration-200 group">
+          <div class="inline-flex items-center justify-center w-10 h-10 bg-amber-500/10 rounded-xl mb-3 group-hover:bg-amber-500/15 transition-colors">
+            <i data-lucide="clock" class="w-5 h-5 text-amber-400"></i>
+          </div>
+          <div class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500 mb-1">24/7</div>
+          <div class="text-slate-400 text-xs font-medium leading-snug">Suporte Técnico</div>
+        </div>
+
+        <div class="bg-slate-800/50 border border-slate-700/40 rounded-2xl p-6 text-center hover:border-amber-500/20 transition-colors duration-200 group">
+          <div class="inline-flex items-center justify-center w-10 h-10 bg-amber-500/10 rounded-xl mb-3 group-hover:bg-amber-500/15 transition-colors">
+            <i data-lucide="shield-check" class="w-5 h-5 text-amber-400"></i>
+          </div>
+          <div class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500 mb-1">100%</div>
+          <div class="text-slate-400 text-xs font-medium leading-snug">Trabalho Certificado</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     CTA FINAL
+══════════════════════════════════════════ -->
+<section class="relative py-20 overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-br from-amber-500 via-amber-500 to-orange-500"></div>
+  <div class="absolute inset-0 grid-overlay-dark pointer-events-none"></div>
+  <div class="absolute top-0 left-1/4 w-64 h-64 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="absolute bottom-0 right-1/4 w-64 h-64 bg-orange-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+  <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <div class="inline-flex items-center justify-center w-14 h-14 bg-slate-900/20 rounded-2xl mb-6 mx-auto">
+      <i data-lucide="zap" class="w-7 h-7 text-slate-900/70"></i>
+    </div>
+
+    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-4 leading-tight">
+      Pronto para um Orçamento Sem Compromisso?
+    </h2>
+    <p class="text-slate-800 text-lg mb-10 max-w-xl mx-auto leading-relaxed">
+      Entre em contacto agora mesmo. Respondemos rapidamente e deslocamo-nos até si para avaliar a sua situação pessoalmente.
+    </p>
+
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a href="tel:+351961915906" class="group inline-flex items-center gap-3 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xl px-8 py-5 rounded-2xl transition-all duration-200 hover:shadow-2xl hover:shadow-slate-900/40 hover:-translate-y-0.5 w-full sm:w-auto justify-center">
+        <i data-lucide="phone" class="w-6 h-6 text-amber-400 group-hover:scale-110 transition-transform"></i>
+        +351 961 915 906
+      </a>
+      <a href="https://wa.me/351961915906" target="_blank" rel="noopener" class="group inline-flex items-center gap-3 bg-green-600 hover:bg-green-500 text-white font-bold text-xl px-8 py-5 rounded-2xl transition-all duration-200 hover:shadow-2xl hover:shadow-green-600/30 hover:-translate-y-0.5 w-full sm:w-auto justify-center">
+        <svg class="w-6 h-6 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zm-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+
+    <p class="mt-6 text-slate-800/70 text-sm">
+      Ou contacte por email:
+      <a href="mailto:jose.borja@netcabo.pt" class="underline underline-offset-2 hover:text-slate-900 font-semibold transition-colors ml-1">
+        jose.borja@netcabo.pt
+      </a>
+    </p>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer id="contactos" class="bg-slate-950 border-t border-slate-800/50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
+
+      <!-- Marca -->
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <img
+            src="assets/logo.svg"
+            alt="Pirilampo Frenético"
+            class="w-12 h-12 flex-shrink-0 drop-shadow-[0_0_8px_rgba(245,158,11,0.4)]"
+          />
+          <div>
+            <span class="block text-white font-extrabold text-base tracking-tight">Pirilampo</span>
+            <span class="block text-amber-400 font-bold text-xs tracking-widest uppercase">Frenético</span>
+          </div>
+        </div>
+        <p class="text-slate-500 text-sm leading-relaxed max-w-xs">
+          Instalações elétricas, videovigilância, alarmes, deteção de incêndios e telecomunicações. Soluções certificadas em Setúbal.
+        </p>
+        <div class="mt-4 space-y-1">
+          <p class="text-slate-600 text-xs">NIF: 515 159 662</p>
+          <p class="text-slate-600 text-xs">Gerente: José Tchuda Pereira de Borja</p>
+        </div>
+      </div>
+
+      <!-- Serviços -->
+      <div>
+        <h4 class="text-white font-semibold text-sm tracking-wide mb-5 uppercase">Serviços</h4>
+        <ul class="space-y-2.5">
+          <li>
+            <a href="#servicos" class="flex items-center gap-2 text-slate-500 hover:text-amber-400 text-sm transition-colors duration-200 group">
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-amber-500/40 group-hover:text-amber-400 transition-colors"></i>
+              Instalações Elétricas
+            </a>
+          </li>
+          <li>
+            <a href="#servicos" class="flex items-center gap-2 text-slate-500 hover:text-amber-400 text-sm transition-colors duration-200 group">
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-amber-500/40 group-hover:text-amber-400 transition-colors"></i>
+              Videovigilância e Alarmes
+            </a>
+          </li>
+          <li>
+            <a href="#servicos" class="flex items-center gap-2 text-slate-500 hover:text-amber-400 text-sm transition-colors duration-200 group">
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-amber-500/40 group-hover:text-amber-400 transition-colors"></i>
+              Deteção de Incêndios
+            </a>
+          </li>
+          <li>
+            <a href="#servicos" class="flex items-center gap-2 text-slate-500 hover:text-amber-400 text-sm transition-colors duration-200 group">
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-amber-500/40 group-hover:text-amber-400 transition-colors"></i>
+              Telecomunicações
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Contactos -->
+      <div>
+        <h4 class="text-white font-semibold text-sm tracking-wide mb-5 uppercase">Contactos</h4>
+        <ul class="space-y-4">
+          <li class="flex items-start gap-3">
+            <i data-lucide="map-pin" class="w-4 h-4 text-amber-500/70 flex-shrink-0 mt-0.5"></i>
+            <span class="text-slate-500 text-sm leading-snug">
+              Rua José Pedro Nunes, 46 1ºEsq.<br />
+              Bairro Vale da Amoreira Novo<br />
+              2835-259 Vale da Amoreira, Setúbal
+            </span>
+          </li>
+          <li>
+            <a href="tel:+351961915906" class="flex items-center gap-3 text-slate-500 hover:text-amber-400 text-sm transition-colors duration-200">
+              <i data-lucide="phone" class="w-4 h-4 text-amber-500/70 flex-shrink-0"></i>
+              +351 961 915 906
+            </a>
+          </li>
+          <li>
+            <a href="https://wa.me/351961915906" target="_blank" rel="noopener" class="flex items-center gap-3 text-slate-500 hover:text-green-400 text-sm transition-colors duration-200">
+              <svg class="w-4 h-4 text-green-500/70 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zm-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884z"/></svg>
+              WhatsApp Direto
+            </a>
+          </li>
+          <li>
+            <a href="mailto:jose.borja@netcabo.pt" class="flex items-center gap-3 text-slate-500 hover:text-amber-400 text-sm transition-colors duration-200">
+              <i data-lucide="mail" class="w-4 h-4 text-amber-500/70 flex-shrink-0"></i>
+              jose.borja@netcabo.pt
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Mapa Google Maps -->
+    <div class="mb-10">
+      <h4 class="text-white font-semibold text-sm tracking-wide mb-4 uppercase flex items-center gap-2">
+        <i data-lucide="map-pin" class="w-4 h-4 text-amber-400"></i>
+        Onde Estamos
+      </h4>
+      <div class="rounded-2xl overflow-hidden border border-slate-700/40 h-56 sm:h-64">
+        <iframe
+          src="https://maps.google.com/maps?q=Rua+José+Pedro+Nunes+46+Vale+da+Amoreira+2835+Setúbal+Portugal&z=15&output=embed&hl=pt-PT"
+          width="100%"
+          height="100%"
+          style="border:0;filter:invert(90%) hue-rotate(180deg) brightness(0.85) contrast(1.1);"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Localização Pirilampo Frenético"
+        ></iframe>
+      </div>
+      <a
+        href="https://maps.google.com/maps?q=Rua+José+Pedro+Nunes+46+Vale+da+Amoreira+2835+Setúbal+Portugal"
+        target="_blank"
+        rel="noopener"
+        class="inline-flex items-center gap-2 mt-3 text-slate-500 hover:text-amber-400 text-xs transition-colors"
+      >
+        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+        Abrir no Google Maps
+      </a>
+    </div>
+
+    <!-- Copyright -->
+    <div class="border-t border-slate-800/50 pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-slate-600 text-xs">
+      <p id="copyright">&copy; 2026 Pirilampo Frenético. Todos os direitos reservados.</p>
+      <p>Desenvolvido com precisão técnica · Setúbal, Portugal</p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════════════════
+     BOTÃO FLUTUANTE WHATSAPP
+══════════════════════════════════════════ -->
+<a
+  href="https://wa.me/351961915906"
+  target="_blank"
+  rel="noopener"
+  aria-label="Contactar via WhatsApp"
+  class="fixed bottom-6 right-5 z-50 flex items-center gap-2.5 bg-green-500 hover:bg-green-400 text-white font-bold text-sm pl-4 pr-5 py-3.5 rounded-full shadow-xl shadow-green-600/40 hover:shadow-green-500/60 transition-all duration-200 hover:-translate-y-1 group"
+>
+  <svg class="w-5 h-5 flex-shrink-0 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zm-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884z"/>
+  </svg>
+  <span class="hidden sm:inline">Falar no WhatsApp</span>
+</a>
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+<script>
+  // Inicializar ícones Lucide
+  lucide.createIcons();
+
+  // Ano dinâmico no copyright
+  document.getElementById('copyright').innerHTML =
+    `&copy; ${new Date().getFullYear()} Pirilampo Frenético. Todos os direitos reservados.`;
+
+  // Navbar: fundo ao scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) {
+      navbar.classList.add('bg-slate-900/95', 'backdrop-blur-md', 'shadow-lg', 'shadow-black/30', 'border-b', 'border-slate-800/50');
+      navbar.classList.remove('bg-transparent');
+    } else {
+      navbar.classList.remove('bg-slate-900/95', 'backdrop-blur-md', 'shadow-lg', 'shadow-black/30', 'border-b', 'border-slate-800/50');
+      navbar.classList.add('bg-transparent');
+    }
+  });
+
+  // Menu mobile
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconMenu = document.getElementById('icon-menu');
+  const iconClose = document.getElementById('icon-close');
+
+  menuBtn.addEventListener('click', () => {
+    const isOpen = !mobileMenu.classList.contains('hidden');
+    if (isOpen) {
+      mobileMenu.classList.add('hidden');
+      iconMenu.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+    } else {
+      mobileMenu.classList.remove('hidden');
+      iconMenu.classList.add('hidden');
+      iconClose.classList.remove('hidden');
+    }
+  });
+
+  // Fechar menu mobile ao clicar nos links
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      iconMenu.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+    });
+  });
+</script>
+
+</body>
+</html>
